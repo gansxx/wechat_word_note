@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "pages/typing/typing",
+    "pages/gallery/gallery",
+    "pages/errors/errors",
+    "pages/add-dict/add-dict",
+    "pages/add-word/add-word",
+    "pages/word-list/word-list",
+    "pages/user/user",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#4F46E5",
+    "navigationBarTitleText": "生词添加",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F3F4F6",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

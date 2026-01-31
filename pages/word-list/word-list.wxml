@@ -1,0 +1,25 @@
+<!--pages/word-list/word-list.wxml-->
+<view class="container">
+  <view class="list-header">
+    <text class="count">共 {{totalCount}} 个单词</text>
+  </view>
+
+  <view class="word-list">
+    <view class="word-item" wx:for="{{words}}" wx:key="name" bindtap="playSound" data-word="{{item.name}}">
+      <view class="word-main">
+        <text class="word-name">{{item.name}}</text>
+        <text class="word-phonetic" wx:if="{{item.usphone}}">/{{item.usphone}}/</text>
+      </view>
+      <view class="word-trans">
+        <text wx:for="{{item.trans}}" wx:key="*this" wx:for-item="trans">{{trans}} </text>
+      </view>
+      <view class="sound-icon">🔊</view>
+    </view>
+  </view>
+
+  <!-- 底部加载状态 -->
+  <view class="loading-footer">
+    <view wx:if="{{isLoadingMore}}" class="loading-text">加载中...</view>
+    <view wx:elif="{{!hasMore}}" class="no-more-text">已经到底啦</view>
+  </view>
+</view>
