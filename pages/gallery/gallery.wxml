@@ -1,0 +1,116 @@
+<!--pages/gallery/gallery.wxml-->
+<view class="gallery-container">
+  <!-- 预设词典 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">📚 预设词典</text>
+    </view>
+
+    <view class="dict-list">
+      <view 
+        class="dict-card {{currentDictId === item.id ? 'active' : ''}}"
+        wx:for="{{presetDicts}}" 
+        wx:key="id"
+        bindtap="viewDictDetail"
+        data-dictid="{{item.id}}"
+      >
+        <view class="dict-header">
+          <text class="dict-name">{{item.name}}</text>
+          <picker 
+            mode="selector" 
+            range="{{item.chapterList}}" 
+            bindchange="onChapterChange" 
+            data-dictid="{{item.id}}"
+            catchtap="noop"
+          >
+            <text class="select-chapter">选择章节</text>
+          </picker>
+        </view>
+        <text class="dict-desc">{{item.description}}</text>
+        <view class="dict-stats">
+          <text class="stat-text">{{item.totalWords}}词</text>
+          <text class="stat-divider">·</text>
+          <text class="stat-text">
+            已完成 {{progress[item.id] ? progress[item.id].completedChapters.length : 0}}/{{item.totalChapters}} 章
+          </text>
+        </view>
+        <view class="progress-bar" wx:if="{{progress[item.id]}}">
+          <view 
+            class="progress-fill" 
+            style="width: {{(progress[item.id].completedChapters.length / item.totalChapters * 100)}}%"
+          ></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的词典 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">📝 我的词典</text>
+      <text class="add-btn" bindtap="addDict">+ 添加</text>
+    </view>
+
+    <view class="dict-list" wx:if="{{customDicts.length > 0}}">
+      <view 
+        class="dict-card"
+        wx:for="{{customDicts}}" 
+        wx:key="id"
+        bindtap="viewDictDetail"
+        data-dictid="{{item.id}}"
+      >
+        <view class="dict-header">
+          <text class="dict-name">{{item.name}}</text>
+          <view class="action-buttons">
+            <picker 
+              mode="selector" 
+              range="{{item.chapterList}}" 
+              bindchange="onChapterChange" 
+              data-dictid="{{item.id}}"
+              catchtap="noop"
+              wx:if="{{item.chapterList.length > 0}}"
+            >
+              <text class="select-chapter">选择章节</text>
+            </picker>
+            <text 
+              class="delete-btn" 
+              catchtap="deleteCustomDict" 
+              data-dictid="{{item.id}}"
+              data-name="{{item.name}}"
+            >
+              删除
+            </text>
+          </view>
+        </view>
+        <view class="dict-stats">
+          <text class="stat-text">{{item.words.length}}词</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:else>
+      <text class="empty-text">暂无自定义词典</text>
+      <text class="empty-hint">点击右上角「+ 添加」创建词典</text>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <navigator url="/pages/typing/typing" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">⌨️</text>
+      <text class="nav-text">练习</text>
+    </navigator>
+    <navigator url="/pages/gallery/gallery" open-type="reLaunch" class="nav-item active">
+      <text class="nav-icon">📚</text>
+      <text class="nav-text">词典</text>
+    </navigator>
+    <navigator url="/pages/add-word/add-word" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">➕</text>
+      <text class="nav-text">添加</text>
+    </navigator>
+    <navigator url="/pages/user/user" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">👤</text>
+      <text class="nav-text">我的</text>
+    </navigator>
+  </view>
+</view>

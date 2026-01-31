@@ -1,0 +1,73 @@
+<!--pages/user/user.wxml-->
+<view class="user-container">
+  <view class="user-header">
+    <view class="avatar">👤</view>
+    <view class="user-info">
+      <text class="username">Guest User</text>
+      <text class="user-desc">Keep typing, keep learning.</text>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item" bindtap="navToErrors">
+      <view class="menu-left">
+        <text class="menu-icon">📝</text>
+        <text class="menu-text">我的错题本</text>
+      </view>
+      <view class="menu-right">
+        <text class="menu-badge" wx:if="{{errorCount > 0}}">{{errorCount}} 词</text>
+        <text class="arrow">></text>
+      </view>
+    </view>
+
+    <view class="menu-item" bindtap="navToCustomDicts">
+      <view class="menu-left">
+        <text class="menu-icon">📖</text>
+        <text class="menu-text">创建词典</text>
+      </view>
+      <view class="menu-right">
+        <text class="arrow">></text>
+      </view>
+    </view>
+
+    <view class="menu-item" bindtap="clearCache">
+      <view class="menu-left">
+        <text class="menu-icon">🗑️</text>
+        <text class="menu-text">清除缓存</text>
+      </view>
+      <view class="menu-right">
+        <text class="arrow">></text>
+      </view>
+    </view>
+
+    <view class="menu-item" bindtap="showAbout">
+      <view class="menu-left">
+        <text class="menu-icon">ℹ️</text>
+        <text class="menu-text">关于</text>
+      </view>
+      <view class="menu-right">
+        <text class="arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <navigator url="/pages/typing/typing" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">⌨️</text>
+      <text class="nav-text">练习</text>
+    </navigator>
+    <navigator url="/pages/gallery/gallery" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">📚</text>
+      <text class="nav-text">词典</text>
+    </navigator>
+    <navigator url="/pages/add-word/add-word" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">➕</text>
+      <text class="nav-text">添加</text>
+    </navigator>
+    <navigator url="/pages/user/user" open-type="reLaunch" class="nav-item active">
+      <text class="nav-icon">👤</text>
+      <text class="nav-text">我的</text>
+    </navigator>
+  </view>
+</view>

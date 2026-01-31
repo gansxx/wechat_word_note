@@ -1,0 +1,61 @@
+<!--pages/add-word/add-word.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">快速添加生词</text>
+    <text class="subtitle">添加到「默认生词本」</text>
+  </view>
+
+  <view class="form-section">
+    <view class="input-group">
+      <text class="label">单词</text>
+      <view class="input-row">
+        <input 
+          class="input input-with-btn" 
+          placeholder="例如: serendipity" 
+          value="{{word}}" 
+          bindinput="onWordInput"
+          auto-focus
+        />
+        <button 
+          class="lookup-btn" 
+          bindtap="lookupWord"
+          disabled="{{isLooking}}"
+        >
+          {{isLooking ? '查询中' : '🔍 查词'}}
+        </button>
+      </view>
+    </view>
+
+    <view class="input-group">
+      <text class="label">释义 {{autoFilled ? '(已自动填充)' : ''}}</text>
+      <textarea 
+        class="textarea" 
+        placeholder="例如: n. 意外发现珍宝的运气" 
+        value="{{trans}}" 
+        bindinput="onTransInput"
+      />
+    </view>
+
+    <button class="submit-btn" bindtap="saveWord">保存单词</button>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <navigator url="/pages/typing/typing" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">⌨️</text>
+      <text class="nav-text">练习</text>
+    </navigator>
+    <navigator url="/pages/gallery/gallery" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">📚</text>
+      <text class="nav-text">词典</text>
+    </navigator>
+    <navigator url="/pages/add-word/add-word" open-type="reLaunch" class="nav-item active">
+      <text class="nav-icon">➕</text>
+      <text class="nav-text">添加</text>
+    </navigator>
+    <navigator url="/pages/user/user" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">👤</text>
+      <text class="nav-text">我的</text>
+    </navigator>
+  </view>
+</view>

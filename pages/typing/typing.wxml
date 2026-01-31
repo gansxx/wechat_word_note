@@ -1,0 +1,174 @@
+<!--pages/typing/typing.wxml-->
+<view class="typing-container">
+  <!-- 头部信息 -->
+  <view class="header">
+    <view class="dict-info" bindtap="switchDict">
+      <text class="dict-name">{{dictName}}</text>
+      <text class="chapter-info">第{{chapter + 1}}章/共{{totalChapters}}章</text>
+      <text class="switch-icon">切换 ></text>
+    </view>
+    
+    <view class="toggles">
+      <view class="mode-toggle" bindtap="switchMaskingMode">
+        <text class="mode-text">👁 {{maskingModes[maskingMode]}}</text>
+      </view>
+      <view class="mode-toggle" bindtap="switchTranslationMode">
+        <text class="mode-text">{{settings.isShowTranslation ? '译 显示' : '译 隐藏'}}</text>
+      </view>
+    </view>
+
+    <view class="progress-info">
+      <text>{{currentWordIndex + 1}}/{{totalWords}}</text>
+    </view>
+  </view>
+
+  <!-- 单词显示区 -->
+  <view class="word-section" wx:if="{{currentWord && !showResult}}">
+    <!-- 单词 -->
+    <view class="word-display">
+      <text class="word-text">{{displayWord}}</text>
+      <view class="sound-btn" bindtap="playSound">
+        <text>🔊</text>
+      </view>
+    </view>
+
+    <!-- 音标 -->
+    <view class="phonetic" wx:if="{{settings.isShowPhonetic}}">
+      <text class="phonetic-text">
+        {{settings.pronunciationType === 'uk' ? currentWord.ukphone : currentWord.usphone}}
+      </text>
+    </view>
+
+    <!-- 释义 -->
+    <view class="translation" wx:if="{{settings.isShowTranslation}}">
+      <text class="translation-text" wx:for="{{currentWord.trans}}" wx:key="index">
+        {{item}}
+      </text>
+    </view>
+
+    <!-- 字母状态显示 -->
+    <view class="letter-states">
+      <view 
+        class="letter-box {{item}}" 
+        wx:for="{{letterStates}}" 
+        wx:key="index"
+      >
+        <text class="letter" wx:if="{{visibilityMask[index] || item !== 'pending'}}">{{currentWord.name[index]}}</text>
+        <text class="state-icon" wx:if="{{item === 'correct'}}">✓</text>
+        <text class="state-icon wrong" wx:if="{{item === 'wrong'}}">✗</text>
+      </view>
+    </view>
+
+    <!-- 输入框 -->
+    <view class="input-section">
+      <input 
+        class="word-input"
+        type="text"
+        value="{{inputValue}}"
+        bindinput="onInput"
+        placeholder="请输入单词"
+        always-embed="{{true}}"
+        adjust-position="{{true}}"
+        focus="{{true}}"
+      />
+    </view>
+
+    <!-- 统计和操作 -->
+    <view class="stats-section">
+      <view class="stats">
+        <text class="stat-item correct">正确: {{correctCount}}</text>
+        <text class="stat-item wrong">错误: {{wrongCount}}</text>
+      </view>
+      <view class="skip-btn" bindtap="skipWord">
+        <text>跳过</text>
+      </view>
+    </view>
+  </view>
+
+<view wx:if="{{!currentWord && !showResult}}" class="debug-info" style="padding: 20px; text-align: center; color: #666;">
+  <text>Waiting for data...</text>
+  <view>Dict: {{dictName}}</view>
+  <view>Words: {{chapterWords.length}}</view>
+  <view>Index: {{currentWordIndex}}</view>
+  <button bindtap="loadChapter" size="mini" style="margin-top: 10px;">Reload Chapter</button>
+</view>
+
+<!-- 结果页面 -->
+<view class="result-section" wx:if="{{showResult}}">
+    <view class="result-card">
+      <text class="result-title">章节完成！</text>
+      <view class="result-stats">
+        <view class="result-item">
+          <text class="result-label">总单词数</text>
+          <text class="result-value">{{totalWords}}</text>
+        </view>
+        <view class="result-item">
+          <text class="result-label">正确</text>
+          <text class="result-value correct">{{correctCount}}</text>
+        </view>
+        <view class="result-item">
+          <text class="result-label">错误</text>
+          <text class="result-value wrong">{{wrongCount}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部导航 -->
+  <view class="bottom-nav">
+    <navigator url="/pages/typing/typing" open-type="reLaunch" class="nav-item active">
+      <text class="nav-icon">⌨️</text>
+      <text class="nav-text">练习</text>
+    </navigator>
+    <navigator url="/pages/gallery/gallery" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">📚</text>
+      <text class="nav-text">词典</text>
+    </navigator>
+    <navigator url="/pages/add-word/add-word" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">➕</text>
+      <text class="nav-text">添加</text>
+    </navigator>
+    <navigator url="/pages/user/user" open-type="reLaunch" class="nav-item">
+      <text class="nav-icon">👤</text>
+      <text class="nav-text">我的</text>
+    </navigator>
+  </view>
+
+  <!-- 侧边栏遮罩 -->
+  <view class="sidebar-mask {{showSidebar ? 'show' : ''}}" bindtap="toggleSidebar" catchtouchmove="true"></view>
+  
+  <!-- 侧边栏 -->
+  <view class="sidebar {{showSidebar ? 'show' : ''}}" catchtouchmove="true">
+    <view class="sidebar-header">
+      <text class="sidebar-title">课程目录</text>
+      <text class="close-btn" bindtap="toggleSidebar">✕</text>
+    </view>
+    
+    <scroll-view scroll-y class="sidebar-scroll">
+      <view wx:for="{{dictList}}" wx:key="id" class="sidebar-dict-group">
+        <!-- 词典标题 -->
+        <view class="sidebar-dict-header" bindtap="toggleDictExpand" data-id="{{item.id}}">
+          <text class="sidebar-dict-name">{{item.name}}</text>
+          <text class="arrow {{item.expanded ? 'expanded' : ''}}">></text>
+        </view>
+        
+        <!-- 章节列表 -->
+        <view class="sidebar-chapter-list" wx:if="{{item.expanded}}">
+          <view 
+            wx:for="{{item.chapters}}" 
+            wx:for-item="chap" 
+            wx:key="*this"
+            class="sidebar-chapter-item {{dictId === item.id && chapter === chap ? 'active' : ''}}"
+            bindtap="onSidebarSelectChapter"
+            data-dictid="{{item.id}}"
+            data-chapter="{{chap}}"
+          >
+            <text>第 {{chap + 1}} 章</text>
+            <text wx:if="{{dictId === item.id && chapter === chap}}" class="current-tag">当前</text>
+          </view>
+        </view>
+      </view>
+      <view style="height: 100rpx;"></view> <!-- 底部占位 -->
+    </scroll-view>
+  </view>
+</view>

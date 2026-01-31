@@ -1,0 +1,51 @@
+<!--pages/errors/errors.wxml-->
+<view class="errors-container">
+  <view class="header">
+    <text class="title">错题本 ({{errorWords.length}})</text>
+    <text class="clear-btn" bindtap="clearAll" wx:if="{{errorWords.length > 0}}">
+      清空
+    </text>
+  </view>
+
+  <view class="error-list" wx:if="{{errorWords.length > 0}}">
+    <view class="error-card" wx:for="{{errorWords}}" wx:key="word">
+      <view class="error-header">
+        <view class="word-section">
+          <text class="word">{{item.word}}</text>
+          <view class="sound-btn" bindtap="playSound" data-word="{{item.word}}">
+            <text>🔊</text>
+          </view>
+        </view>
+        <view class="actions">
+          <text class="wrong-count">错{{item.wrongCount}}次</text>
+          <text 
+            class="delete-btn" 
+            bindtap="deleteWord" 
+            data-word="{{item.word}}"
+            data-dictid="{{item.dictId}}"
+          >
+            ✕
+          </text>
+        </view>
+      </view>
+
+      <view class="phonetic" wx:if="{{settings.isShowPhonetic}}">
+        <text class="phonetic-text">
+          {{settings.pronunciationType === 'uk' ? item.ukphone : item.usphone}}
+        </text>
+      </view>
+
+      <view class="translation">
+        <text class="trans-text" wx:for="{{item.trans}}" wx:key="index" wx:for-item="trans">
+          {{trans}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📚</text>
+    <text class="empty-text">错题本为空</text>
+    <text class="empty-hint">继续加油练习吧！</text>
+  </view>
+</view>

@@ -1,0 +1,178 @@
+/* pages/gallery/gallery.wxss */
+.gallery-container {
+  min-height: 100vh;
+  background: #F3F4F6;
+  padding: 32rpx;
+  padding-bottom: 120rpx;
+}
+
+.section {
+  margin-bottom: 48rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.add-btn {
+  font-size: 28rpx;
+  color: #4F46E5;
+  font-weight: 500;
+}
+
+.dict-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.dict-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  border: 3rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.dict-card.active {
+  border-color: #4F46E5;
+  background: #EEF2FF;
+}
+
+.dict-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.dict-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.select-chapter {
+  font-size: 24rpx;
+  color: #4F46E5;
+  padding: 8rpx 16rpx;
+  background: #EEF2FF;
+  border-radius: 8rpx;
+}
+
+.delete-btn {
+  font-size: 24rpx;
+  color: #EF4444;
+  padding: 8rpx 16rpx;
+  background: #FEF2F2;
+  border-radius: 8rpx;
+}
+
+.dict-desc {
+  font-size: 26rpx;
+  color: #6B7280;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.dict-stats {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.stat-text {
+  font-size: 24rpx;
+  color: #9CA3AF;
+}
+
+.stat-divider {
+  margin: 0 12rpx;
+  color: #D1D5DB;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background: #E5E7EB;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4F46E5 0%, #7C3AED 100%);
+  border-radius: 4rpx;
+  transition: width 0.3s;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80rpx 32rpx;
+}
+
+.empty-text {
+  display: block;
+  font-size: 28rpx;
+  color: #9CA3AF;
+  margin-bottom: 16rpx;
+}
+
+.empty-hint {
+  display: block;
+  font-size: 24rpx;
+  color: #D1D5DB;
+}
+
+/* 底部导航 */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: white;
+  border-top: 1rpx solid #E5E7EB;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #6B7280;
+}
+
+.nav-item.active {
+  color: #4F46E5;
+}
+
+.nav-icon {
+  font-size: 44rpx;
+  margin-bottom: 4rpx;
+}
+
+.nav-text {
+  font-size: 22rpx;
+}
